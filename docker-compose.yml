@@ -5,9 +5,9 @@ services:
     image: postgres:15-alpine
     container_name: wallet-postgres
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
-      POSTGRES_DB: wallet
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-password}
+      POSTGRES_DB: ${DB_NAME:-wallet}
     ports:
       - "5432:5432"
     volumes:
@@ -24,12 +24,12 @@ services:
     ports:
       - "3000:3000"
     environment:
-      DB_HOST: wallet-db
-      DB_PORT: 5432
-      DB_USER: postgres
-      DB_PASSWORD: password
-      DB_NAME: wallet
-      PORT: 3000
+      DB_HOST: ${DB_HOST:-wallet-db}
+      DB_PORT: ${DB_PORT:-5432}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-password}
+      DB_NAME: ${DB_NAME:-wallet}
+      PORT: ${APP_PORT:-3000}
     depends_on:
       wallet-db:
         condition: service_healthy
